@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared-kernel" },
+    { "path": "packages/catalog" },
+    { "path": "packages/orders" },
+    { "path": "packages/shipping" },
+    { "path": "packages/app" }
+  ]
+}

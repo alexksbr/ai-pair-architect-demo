@@ -1,0 +1,21 @@
+{
+  "name": "@demo/shipping",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/public/index.js",
+  "types": "./dist/public/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/public/index.d.ts",
+      "default": "./dist/public/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  },
+  "dependencies": {
+    "@demo/shared-kernel": "*"
+  }
+}

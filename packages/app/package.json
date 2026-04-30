@@ -1,0 +1,18 @@
+{
+  "name": "@demo/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@demo/shared-kernel": "*",
+    "@demo/catalog": "*",
+    "@demo/orders": "*",
+    "@demo/shipping": "*"
+  }
+}
