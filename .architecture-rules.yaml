@@ -1,0 +1,21 @@
+rules:
+  - id: DR-001
+    severity: critical
+    description: "shared-kernel must not import from any context package"
+    forbid: { from: "packages/shared-kernel/**", to: "packages/(catalog|orders|shipping|app)/**" }
+  - id: DR-002
+    severity: high
+    description: "Cross-context imports must target only the public/ barrel — never domain/, application/, or infrastructure/"
+    forbid: { from: "packages/(catalog|orders|shipping)/**", to: "packages/(catalog|orders|shipping)/!(public)/**" }
+  - id: DR-003
+    severity: high
+    description: "Only app/ may compose multiple contexts; contexts must not depend on each other directly"
+    forbid: { from: "packages/(catalog|orders|shipping)/**", to: "packages/(catalog|orders|shipping)/**", exceptSelf: true }
+  - id: DR-004
+    severity: medium
+    description: "domain/ must not import from infrastructure/ within the same context"
+    forbid: { from: "packages/*/domain/**", to: "packages/*/infrastructure/**" }
+  - id: DR-005
+    severity: medium
+    description: "application/ orchestrates domain + ports; must not import from infrastructure/"
+    forbid: { from: "packages/*/application/**", to: "packages/*/infrastructure/**" }
