@@ -31,6 +31,22 @@ export class Order {
     order: Order;
     event: OrderPlacedEvent;
   } {
+    const { currency, totalMinor } = Order.assertLineInvariants(lines);
+    const id = newId<"ord">("ord");
+    const order = new Order(id, customerId, lines, Money.of(totalMinor, currency));
+    const event: OrderPlacedEvent = {
+      name: "OrderPlaced",
+      occurredAt: new Date(),
+      orderId: id,
+      customerId,
+      lines,
+      totalMinor,
+      currency,
+    };
+    return { order, event };
+  }
+
+  private static assertLineInvariants(lines: LineItem[]): { currency: string; totalMinor: number } {
     if (lines.length === 0) {
       throw new Error("Order must have at least one line item");
     }
@@ -45,17 +61,6 @@ export class Order {
       }
       totalMinor += line.unitPriceMinor * line.quantity;
     }
-    const id = newId<"ord">("ord");
-    const order = new Order(id, customerId, lines, Money.of(totalMinor, currency));
-    const event: OrderPlacedEvent = {
-      name: "OrderPlaced",
-      occurredAt: new Date(),
-      orderId: id,
-      customerId,
-      lines,
-      totalMinor,
-      currency,
-    };
-    return { order, event };
+    return { currency, totalMinor };
   }
 }
