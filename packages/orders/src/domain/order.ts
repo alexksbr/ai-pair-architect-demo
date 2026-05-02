@@ -23,9 +23,13 @@ export class Order {
   private constructor(
     public readonly id: OrderId,
     public readonly customerId: CustomerId,
-    public readonly lines: ReadonlyArray<LineItem>,
-    public readonly total: Money,
+    public lines: ReadonlyArray<LineItem>,
+    public total: Money,
   ) {}
+
+  setLines(lines: LineItem[]): void {
+    this.lines = lines;
+  }
 
   static place(customerId: CustomerId, lines: LineItem[]): {
     order: Order;
