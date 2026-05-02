@@ -2,11 +2,14 @@ import { Order, type CustomerId, type LineItem, type OrderId } from "../domain/o
 import type { OrderRepository } from "../domain/order-repository.js";
 import type { CatalogPort } from "./catalog-port.js";
 import type { OrderEventPublisher } from "./event-publisher.js";
+import type { Product, ProductId } from "../../../catalog/src/domain/product.js";
 
 export interface PlaceOrderRequestLine {
   productRef: string;
   quantity: number;
 }
+
+export type ResolvedProduct = Pick<Product, "name"> & { id: ProductId };
 
 export interface PlaceOrderResult {
   orderId: OrderId;
